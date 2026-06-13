@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Will You Fix My Site Today?</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Inter,sans-serif;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+    background:linear-gradient(-45deg,#667eea,#764ba2,#6a11cb,#2575fc);
+    background-size:400% 400%;
+    animation:bgMove 12s ease infinite;
+}
+
+@keyframes bgMove{
+    0%{background-position:0 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0 50%;}
+}
+
+.card{
+    width:90%;
+    max-width:650px;
+    text-align:center;
+    padding:50px;
+    border-radius:30px;
+    backdrop-filter:blur(20px);
+    background:rgba(255,255,255,.15);
+    border:1px solid rgba(255,255,255,.2);
+    box-shadow:0 25px 60px rgba(0,0,0,.2);
+    color:white;
+}
+
+h1{
+    font-size:3rem;
+    margin-bottom:15px;
+}
+
+.subtitle{
+    font-size:1.2rem;
+    opacity:.9;
+    min-height:40px;
+}
+
+.buttons{
+    margin-top:35px;
+    display:flex;
+    justify-content:center;
+    gap:20px;
+}
+
+button{
+    border:none;
+    cursor:pointer;
+    transition:.3s;
+    font-size:18px;
+    border-radius:50px;
+    padding:15px 35px;
+}
+
+#yesBtn{
+    background:#00d26a;
+    color:#fff;
+    font-weight:700;
+}
+
+#yesBtn:hover{
+    transform:scale(1.08);
+}
+
+#noBtn{
+    position:fixed;
+    background:#ff4f6d;
+    color:white;
+    font-weight:bold;
+    z-index:1000;
+}
+
+#counter{
+    margin-top:25px;
+    font-size:18px;
+    color:#ffe082;
+}
+
+.success{
+    display:none;
+}
+
+.success h2{
+    font-size:3.2rem;
+    margin-bottom:15px;
+}
+
+.success p{
+    font-size:1.3rem;
+}
+
+.confetti{
+    position:fixed;
+    width:12px;
+    height:12px;
+    pointer-events:none;
+    animation:fall linear forwards;
+}
+
+@keyframes fall{
+    to{
+        transform:translateY(110vh) rotate(1080deg);
+    }
+}
+
+.emoji{
+    position:fixed;
+    font-size:30px;
+    pointer-events:none;
+    animation:floatUp 3s forwards;
+}
+
+@keyframes floatUp{
+    from{
+        opacity:1;
+        transform:translateY(0);
+    }
+    to{
+        opacity:0;
+        transform:translateY(-250px);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+    <div id="questionArea">
+        <h1>🛠️ Will You Fix My Site Today?</h1>
+
+        <p class="subtitle" id="funnyText">
+            My website is waiting for a hero...
+        </p>
+
+        <div class="buttons">
+            <button id="yesBtn">Yes, Absolutely 🚀</button>
+        </div>
+
+        <div id="counter"></div>
+    </div>
+
+    <div class="success" id="success">
+        <h2>🎉 THANK YOU SO MUCH! 🎉</h2>
+        <p>
+            You just made this website very happy.
+        </p>
+    </div>
+
+</div>
+
+<button id="noBtn">No 😅</button>
+
+<script>
+
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
+const funnyText = document.getElementById("funnyText");
+const counter = document.getElementById("counter");
+
+let escapes = 0;
+
+const messages = [
+    "Are you sure? 😢",
+    "Please don't leave me... 🥹",
+    "The bugs are getting stronger... 🐛",
+    "Think about the poor website! 😭",
+    "This button has survival instincts. 😂",
+    "You almost got me! 😎",
+    "Nice try, but not today. 🤣",
+    "Why are you chasing me? 🏃"
+];
+
+function moveNoButton(){
+
+    escapes++;
+
+    funnyText.innerHTML =
+        messages[Math.floor(Math.random()*messages.length)];
+
+    counter.innerHTML =
+        `Failed attempts: ${escapes}`;
+
+    // Make YES button grow
+    yesBtn.style.transform =
+        `scale(${1 + escapes*0.05})`;
+
+    const maxX =
+        window.innerWidth - noBtn.offsetWidth;
+
+    const maxY =
+        window.innerHeight - noBtn.offsetHeight;
+
+    let x = Math.random()*maxX;
+    let y = Math.random()*maxY;
+
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+}
+
+noBtn.addEventListener("mouseenter", moveNoButton);
+noBtn.addEventListener("touchstart", moveNoButton);
+noBtn.addEventListener("click", moveNoButton);
+
+yesBtn.addEventListener("click", () => {
+
+    document.getElementById("questionArea").style.display="none";
+    noBtn.style.display="none";
+
+    document.getElementById("success").style.display="block";
+
+    launchParty();
+});
+
+function launchParty(){
+
+    const colors=[
+        "#ff4757",
+        "#2ed573",
+        "#1e90ff",
+        "#ffa502",
+        "#ff6b81",
+        "#a55eea"
+    ];
+
+    for(let i=0;i<500;i++){
+
+        const c=document.createElement("div");
+
+        c.className="confetti";
+
+        c.style.left=Math.random()*100+"vw";
+        c.style.background=
+            colors[Math.floor(Math.random()*colors.length)];
+
+        c.style.animationDuration=
+            (Math.random()*4+2)+"s";
+
+        document.body.appendChild(c);
+
+        setTimeout(()=>c.remove(),6000);
+    }
+
+    const emojis=["🎉","🚀","🥳","🎊","💖","✨"];
+
+    setInterval(()=>{
+
+        const e=document.createElement("div");
+
+        e.className="emoji";
+
+        e.innerHTML=
+            emojis[Math.floor(Math.random()*emojis.length)];
+
+        e.style.left=Math.random()*100+"vw";
+        e.style.bottom="0";
+
+        document.body.appendChild(e);
+
+        setTimeout(()=>e.remove(),3000);
+
+    },150);
+}
+
+moveNoButton();
+
+</script>
+
+</body>
+</html>
